@@ -423,7 +423,8 @@ class Plugin(BasePlugin):
             self.proveit_retry_pending_uploads(user)
         else:
             self._proveit_pending_uploads.pop(user, None)
-        self.proveit_send_lines(user, self.settings.get("proveit_success_message", ""))
+        if not hide_incoming:  # only send if hide_incoming is disabled
+            self.proveit_send_lines(user, self.settings.get("proveit_success_message", ""))
         self.log("ProveIt: user %s verified via captcha.", user)
         if hide_incoming:
             return returncode["zap"]
